@@ -1,0 +1,9 @@
+conda: 
+    channels:
+	- bioconda
+	- conda-forge
+    dependencies:
+	- bcftools =1.9
+	- samtools =1.11
+	- freebayes =1.3
+	- bwa =0.7.17

@@ -1,0 +1,76 @@
+# Subset reference genome to autosomes sequences only
+# using fastafetch from exonerate suite
+# Create the index 
+fastaindex -f aciJub1_HiC.fasta -i aciJub1_HiC.in
+# Retrieve sequences 
+chr=$(echo $(cut -f1 Data/ref/cat/cat_chrom_name_auto.txt))
+
+for seq in $chr; do
+    fastafetch -f aciJub1_HiC.fasta -i aciJub1_HiC.in -q "$seq"
+done > aciJub1_HiC_auto.fasta
+
+
+ref="aciJub1_HiC_auto.fasta"
+# Getting Input from a VCF file
+# Create consesnus sequence
+# VCF file from one individuals
+# devtools::install_github("emmanuelparadis/psmcr/psmcr", force=TRUE)
+
+library(pegas)
+library(psmcr)
+# using bcftools consensus sequences
+consensus.fa <- "./Data/Atul_consens.fna"
+x <- read.FASTA(consensus.fa)
+x <- seqBinning(x, bin.size=100)
+# default parameters and 1000 bootstrap replicates
+out <- psmc(x, parapattern = "4+5*3+4", maxt = 15, niters = 30, trratio = 4, B = 1000, trunksize = 5e5, decoding = FALSE, quiet = FALSE,
+     raw.output = FALSE, mc.cores = 63)
+saveRDS(out, "./Results/18020_aciJub1_DP.rds")
+
+
+Felcat_9.0_auto.fasta
+#"
+par_c <- paste("--chr", names(ref))
+
+
+cmd <- paste0("vcftools --gzvcf, vcf.ln, par_c, "--minQ 30 --remove-indels --recode --recode-INFO-all --stdout | bgzip -c > temp.vcf.gz")
+
+cmd <- paste("vcftools --gzvcf ", vcf.ln, paste0(par_c, collapse=" "), "--minQ 30 --remove-indels --recode --recode-INFO-all --stdout | bgzip -c > temp.vcf.gz", sep=" ")
+
+
+##
+library(pegas)
+library(psmcr)
+
+
+ref <- read.FASTA("Data/Felcat/Felcat_9.0_auto.fasta")
+names(ref) <- gsub(" .*", "", names(ref))
+
+dir <- "~/psmcR/Data/Felcat/"
+k <- grep(".vcf.gz$", list.files(dir))
+vcf.list <- list.files(dir)[k]
+
+par_c <- paste("--chr", names(ref))
+
+for (vcf.ln in paste0(dir,vcf.list)){
+        cmd <- paste("vcftools --gzvcf", vcf.ln, paste0(par_c, collapse=" "), "--minQ 30 --remove-indels --recode --recode-INFO-all --stdout | bgzip -c > temp.vcf.gz")
+        system(cmd)
+        x <- VCF2DNAbin(file="temp.vcf.gz", refgenome=ref)
+        x <- seqBinning(x, bin.size=100)
+
+        #trunksize should be smaller than the shortest sequence
+        min.len <- min(lengths(x))
+        min.len <- signif(min.len, 1)
+
+        # default parameters and 100 bootstrap replicates
+        
+        out <- psmc(x, parapattern = "1+1+1+1+1+1", maxt = 15, niters = 30, trratio = 4, B = 100, trunksize = min.len,
+             raw.output = FALSE, mc.cores = 48)
+
+        saveRDS(out, paste0(vcf.ln,"_1*6.rds"))
+
+        out.1 <- psmc(x, maxt = 15, niters = 30, trratio = 4, B = 100, trunksize = min.len, decoding = FALSE, quiet = FALSE,
+             raw.output = FALSE, mc.cores = 32)
+
+        saveRDS(out.1, paste0(vcf.ln,"_dp.rds"))
+}

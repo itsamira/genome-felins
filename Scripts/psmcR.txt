@@ -1,0 +1,93 @@
+## script SGE qsub ## 
+
+#!/bin/bash
+# generic submission file to configure for SGE
+# Beginning of SGE Options (all options begin with '#$')
+# Define shell to use for this job (/bin/sh here)
+#$ -S /bin/sh
+# Job name
+#$ -N psmcr_cat
+# Using current working directory (otherwise, you will have to use '#$ wd /path/to/run')
+#$ -cwd
+# job time limits (h_rt is required [s_rt == software time limit / h_rt == hardware time limit])
+# time limit on small.q is 10:00:00
+#$ -l s_rt=11:55:00
+#$ -l h_rt=12:00:00
+#$ -l mem_free=8G
+# choose to run on a specific queue
+# (qconf -sql (to list queues) qconf -sq queue_name (to print informations on this queue))
+#$ -q long.q
+
+# Get a mail when the job begins, ends or is suspended
+# Redirects the standard output to the named file.
+#$ -o pegas_sge_cat.out
+#$ -e pegas_sge_cat.err
+# merge standard and error outputs
+#$ -j y
+# choose a parallel environment and run on 60 slots (use $PE_HOSTFILE)
+#$ -V
+# other interesting options : -t n (for n tasks array), -sync y (to wait until job is finished),
+#$ -t 1-9:3
+# -v PATH (to export only PATH variable))
+# ...
+
+## for more informations "man qsub"
+
+module load singularity/3.7.3
+
+INFILE=$(awk "NR==$SGE_TASK_ID" vcf_files.txt)
+
+singularity exec pegas.simg Rscript psmcR.R $INFILE
+
+
+
+### script R ###
+
+library(pegas)
+library(psmcr)
+
+args= commandArgs(TRUE)
+input1 = args[1]
+
+if (!file.exists(input1))
+{
+   cat('Cannot find', input1, 'exiting!\n')
+   stop()
+}
+
+ref <- read.FASTA("Data/cat/Felis_catus_9.0_genomic_auto.fasta")
+names(ref) <- gsub(" .*", "", names(ref))
+
+
+# Subset to autosomes chromosome
+
+par_c <- paste("--chr", names(ref))
+
+tmp.vcf <- tempfile(tmpdir="Data/tmp", fileext = ".vcf.gz")
+
+cmd <- paste("vcftools --gzvcf ", input1, paste0(par_c, collapse=" "), "--minQ 30 --remove-indels --recode --recode-INFO-all --stdout | bgzip -c >", tmp.vcf, sep=" ")
+
+system(cmd)
+
+x <- VCF2DNAbin(file=tmp.vcf, refgenome=ref)
+# Error here?
+
+x <- seqBinning(x, bin.size=100)
+
+ts <- min(length(x))
+ts <- signif(ts, 1)
+# default parameters and 100 bootstrap replicates
+
+out <- psmc(x, parapattern = "1+1+1+1+1+1", maxt = 15, niters = 30, trratio = 4, B = 100, trunksize = ts, decoding = FALSE, quiet = FALSE,
+     raw.output = FALSE, mc.cores = 4)
+
+saveRDS(out, paste0(input1,"1*6.rds"))
+
+
+out.1 <- psmc(x, maxt = 15, niters = 30, trratio = 4, B = 100, trunksize = ts, decoding = FALSE, quiet = FALSE,
+     raw.output = FALSE, mc.cores = 4)
+
+saveRDS(out.1, paste0(input1,"dp.rds"))
+
+rm(tmp.vcf)
+

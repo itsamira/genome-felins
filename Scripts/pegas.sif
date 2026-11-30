@@ -1,0 +1,58 @@
+Bootstrap: docker
+From: ubuntu:20.04
+IncludeCmd: yes
+
+%environment
+    R_VERSION=3.2.5
+    export R_VERSION
+    R_CONFIG_DIR=/etc/R/
+    export R_CONFIG_DIR
+    export PATH=/opt/conda/bin:$PATH
+    export PATH=/opt/biotools/bin:$PATH
+    export ROOTSYS=/opt/biotools/root
+    export LD_LIBRARY_PATH='$LD_LIBRARY_PATH:$ROOTSYS/lib'
+
+%labels
+    Author YourName
+    Version v0.0.1
+    build_date 2021 juil. 05
+
+%post
+    apt-get update
+        DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tzdata
+
+
+    apt-get install -y wget libblas3 libblas-dev liblapack-dev liblapack3 curl libudunits2-dev
+    apt-get install -y gcc fort77 aptitude
+    aptitude install -y g++ xorg-dev libreadline-dev  gfortran
+    apt-get install -y libssl-dev libxml2-dev libpcre3-dev liblzma-dev libbz2-dev libcurl4-openssl-dev git
+    apt-get update
+
+    apt-get  install -y libgdal-dev
+
+############### Install GenomicTool From RBase ##############
+    apt-get install -y vcftools tabix
+
+############### Install R From RBase ##############
+    apt-get install -y r-base r-base-dev
+
+############### Install CRAN Package ##############
+    R --slave -e "install.packages( c('pegas', 'remotes','doParallel'), repos='https://cloud.r-project.org', dependencies=T, Ncpus=10)"
+    Rscript -e 'remotes::install_github("emmanuelparadis/psmcr/psmcr", upgrade="always", Ncpus=10)'
+         
+
+
+
+############### Local Post configs ##############
+    mkdir -p /share/apps/bin
+    mkdir /share/apps/lib
+    mkdir /share/apps/gridengine
+    mkdir /share/bio
+    mkdir -p /opt/gridengine
+    mkdir -p /export/scrach
+    mkdir -p /usr/lib64
+    ln -s /bin/bash /bin/mbb_bash  
+    ln -s /bin/bash /bin/isem_bash
+    /usr/sbin/groupadd --system --gid 400 sge
+    /usr/sbin/useradd --system --uid 400 --gid 400 -c GridEngine --shell /bin/true --home /opt/gridengine sge
+

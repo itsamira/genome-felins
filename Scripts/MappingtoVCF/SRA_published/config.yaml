@@ -1,0 +1,7 @@
+samples:
+    sp_1: data/samples/A
+    sp_2: data/samples/B
+
+genomes:
+    ref1: data/ref/ref1
+    ref2: data/ref/ref2

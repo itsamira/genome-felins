@@ -1,0 +1,10 @@
+samples:
+    Rico: samples/C18020
+    Chewbaaka: samples/C18021
+    Brooke: samples/C18022
+    Atul: samples/C18036
+
+genome: 
+    LynxCan4: ref/LynxCan4_v2.fna
+    FelisCat9: ref/Felis_catus_9.0.fna
+    PanLeo_01: ref/PanLeo_01.fna
