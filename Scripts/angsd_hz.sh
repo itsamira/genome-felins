@@ -14,10 +14,10 @@ for bam in *.bam; do
     fi
 
     echo "ANGSD on $bam"    
-    /home/USER/Downloads/angsd/angsd -i $bam -ref $ref -anc $ref -dosaf 1 -gl 1 -C 50 -minQ 20 -minmapq 30 -rf $chr -out /home/USER/Documents/Y320/Demo_Large_Predators/angsd/$sample
+    $HOME/Downloads/angsd/angsd -i $bam -ref $ref -anc $ref -dosaf 1 -gl 1 -C 50 -minQ 20 -minmapq 30 -rf $chr -out $HOME/Documents/Y320/Demo_Large_Predators/angsd/$sample
 done
 
 # Requires idx file from above requires greater computer resources
 for i in $chr; do
-    /home/USER/Downloads/angsd/misc/realSFS -r $i $sample.saf.idx -P 8 -bootstrap 100 >> $sample_est.ml 
+    $HOME/Downloads/angsd/misc/realSFS -r $i $sample.saf.idx -P 8 -bootstrap 100 >> $sample_est.ml 
 done

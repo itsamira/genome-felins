@@ -1,5 +1,5 @@
 # perform linkag pruning
-VCF="/media/USER/Transcend_AA/Lion/lion_lion/vcf/bcftools_call/Lion_lion_6_bcf_filter_auto.vcf.gz"
+VCF="/media/$USER/Transcend_AA/Lion/lion_lion/vcf/bcftools_call/Lion_lion_6_bcf_filter_auto.vcf.gz"
 
 # command
 plink --vcf $VCF --double-id --allow-extra-chr \

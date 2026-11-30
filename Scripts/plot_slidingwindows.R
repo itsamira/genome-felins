@@ -1,4 +1,4 @@
-var_df <- readRDS("/home/USER/Documents/Y320/Demo_Large_Predators/sw_1kb_cheetah_18020_bcf.Rds")
+var_df <- readRDS("~/Documents/Y320/Demo_Large_Predators/sw_1kb_cheetah_18020_bcf.Rds")
 
 unique(var_df$chrom)
 unique(var_df$chrom.x)

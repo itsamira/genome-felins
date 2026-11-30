@@ -1,0 +1,47 @@
+# macOS
+.DS_Store
+
+# R session / history files
+.RData
+.Rhistory
+.Rapp.history
+.Rproj.user/
+*.rds
+*.Rdata
+*.Rout
+
+# Cluster & pipeline logs (SGE / Snakemake / console)
+*.log
+*.out
+*.err
+
+# Generated / rendered outputs & notebooks
+Test1.nb.html
+
+# Large bioinformatics data files
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bam.bai
+*.vcf
+*.vcf.gz
+*.bcf
+
+# BWA / reference genome indexes
+*.amb
+*.ann
+*.bwt
+*.pac
+*.sa
+*.fai
+
+# Singularity containers
+*.simg
+
+# Pipeline data staging (large)
+Scripts/MappingtoVCF/Data/
+
+# Nested third-party clone (maintained upstream)
+Scripts/vcfmultisampleparser/

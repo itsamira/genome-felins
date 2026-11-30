@@ -1,6 +1,9 @@
 library(pegas)
 setwd("Documents/Y320/Demo_Large_Predators/")
-vcf.ln <- "/media/USER/Transcend_AA/Cheetah/cheetah_cheetah/bcftools_call/filtered/C18021_variants_fb_chr_DP_GQ.vcf.gz"
+
+# external drive mount point (adjust path if needed)
+MEDIA <- file.path("/media", Sys.getenv("USER"), "Transcend_AA")
+vcf.ln <- file.path(MEDIA, "Cheetah/cheetah_cheetah/bcftools_call/filtered/C18021_variants_fb_chr_DP_GQ.vcf.gz")
 info.vcf <- VCFloci(vcf.ln)
 snp <- is.snp(info.vcf)
 table(snp)
@@ -60,10 +63,11 @@ registerDoParallel(cl-2)
 library(pegas)
 res <- data.frame(hz=factor(), Freq=integer(), CHR=character(), ID=factor())
 
-k <- grep(".vcf.gz$", list.files("/media/USER/Transcend_AA/Cheetah/cheetah_cheetah/bcftools_call/filtered/"))
-vcf.list <- list.files("/media/USER/Transcend_AA/Cheetah/cheetah_cheetah/bcftools_call/filtered/")[k]
+filtered_dir <- file.path(MEDIA, "Cheetah/cheetah_cheetah/bcftools_call/filtered")
+k <- grep(".vcf.gz$", list.files(filtered_dir))
+vcf.list <- list.files(filtered_dir)[k]
 
-for (vcf.ln in paste0("/media/USER/Transcend_AA/Cheetah/cheetah_cheetah/bcftools_call/filtered/",vcf.list)){
+for (vcf.ln in paste0(filtered_dir, "/", vcf.list)){
   info.vcf <- VCFloci(vcf.ln)
   chrs <- unique(info.vcf$CHROM)
   id <- gsub(".*/|_variants.*", "", vcf.ln)

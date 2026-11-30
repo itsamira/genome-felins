@@ -2,13 +2,13 @@ library(tidyr)
 library(dplyr)
 library(ggplot2)
 
-dir = "/home/USER/Documents/Y320/Demo_Large_Predators/angsd/cheetah/"
+dir = "~/Documents/Y320/Demo_Large_Predators/angsd/cheetah/"
 
 fl <- list.files(dir)[5]
 df <- read.table(paste0(dir,fl))
 
-#ref = "/home/USER/Documents/Y320/Demo_Large_Predators/Data/ref/lion/lion_chrom_name_all.txt"
-ref = "/home/USER/Documents/Y320/Demo_Large_Predators/Data/ref/cheetah/cheetah_Hic_chrom_name.txt"
+#ref = "~/Documents/Y320/Demo_Large_Predators/Data/ref/lion/lion_chrom_name_all.txt"
+ref = "~/Documents/Y320/Demo_Large_Predators/Data/ref/cheetah/cheetah_Hic_chrom_name.txt"
 chr <- read.table(ref, stringsAsFactors=F)
 
 x <- vector()
@@ -29,8 +29,8 @@ nrow(hz_all)
 
 library(ggsignif)
 
-#saveRDS(hz_all, "/home/USER/Documents/Y320/Demo_Large_Predators/Inbreeding/angsd_hz_merge.rds")
-hz_all <- readRDS("/home/USER/Documents/Y320/Demo_Large_Predators/Inbreeding/angsd_hz_merge.rds")
+#saveRDS(hz_all, "~/Documents/Y320/Demo_Large_Predators/Inbreeding/angsd_hz_merge.rds")
+hz_all <- readRDS("~/Documents/Y320/Demo_Large_Predators/Inbreeding/angsd_hz_merge.rds")
 hz_all$sample <- factor(hz_all$sample, levels=levels(hz_all$sample)[c(4:8,11,1:3,9,10)])
 pal <- RColorBrewer::brewer.pal(n = 11, name = 'RdYlBu')[c(1:6,9:11,8,7)]
 brown <- RColorBrewer::brewer.pal(n = 11, name = 'RdYlBu')[5:6]
@@ -41,7 +41,7 @@ hz_all %>% ggplot(aes(x=chr, y=Hz*100, group=sample, col=sample, shape=ref)) + g
 theme_minimal() + scale_colour_manual(values=pal) + guides(shape="none") + ylab("% heterozygosity") 
 
 
-ggsave("/home/USER/Documents/Y320/Demo_Large_Predators/Figures/Angsd_hz_chr_v1.png", height=7)
+ggsave("~/Documents/Y320/Demo_Large_Predators/Figures/Angsd_hz_chr_v1.png", height=7)
 
 p1 <- hz_all %>% filter(chr != "X") %>% 
   ggplot(aes(x=sample, y=Hz/1e-4, group=sample, fill=sample, shape=ref), ) + 
@@ -56,7 +56,7 @@ p1 + point_plot + geom_point(data=hz_all[which(hz_all$chr == "X"),], size=5,
   scale_colour_manual(values=rev(inferno(15)[4:15])) +
   ylab(parse(text="heterozygosity~(10^-4)")) + xlab("Samples")
 
-ggsave("/home/USER/Documents/Y320/Demo_Large_Predators/Figures/Angsd_hz_boxplot_v1.png", width=10, height=5)
+ggsave("~/Documents/Y320/Demo_Large_Predators/Figures/Angsd_hz_boxplot_v1.png", width=10, height=5)
 
 hz_all %>% filter(grepl("Panleo",sample)) %>% ggplot(aes(x=sample, y=Hz*100, group=sample, fill=sample, shape=ref)) + geom_boxplot() + facet_grid(~ref, scales="free_x")
 

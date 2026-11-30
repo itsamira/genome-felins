@@ -57,7 +57,7 @@ rule bcftools_call:
         "benchmarks/bcf.benchmark_{genome}.txt"
     shell:
         "(samtools mpileup -g -t AD,DP -f {input.fa} {input.bam} | "
-        "/home/USER/.pyenv/versions/miniconda3-4.3.30/bin/bcftools call -mv > {output}) 2> {log}"
+        "$HOME/.pyenv/versions/miniconda3-4.3.30/bin/bcftools call -mv > {output}) 2> {log}"
 
 rule freebayes:
     input:
@@ -80,4 +80,4 @@ rule freebayes:
         chunksize=100000  # ref genome chunk size for parallelization (default: 100000)
     threads: 4
     shell:
-        "(/home/USER/.pyenv/versions/miniconda3-4.3.30/bin/freebayes -f {input.ref} {input.bam} --report-genotype-likelihood-max --genotype-qualities | bgzip {output}) 2> {log}"
+        "($HOME/.pyenv/versions/miniconda3-4.3.30/bin/freebayes -f {input.ref} {input.bam} --report-genotype-likelihood-max --genotype-qualities | bgzip {output}) 2> {log}"

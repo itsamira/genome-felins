@@ -5,7 +5,7 @@ sp="lion"
 
 for VCFDIR in *.vcf.gz; do
 # output
-VCFDIR="/media/USER/Transcend_AA/Puma/puma_cheetah/bcftools_call/SAMN14930875_variants.vcf.gz"
+VCFDIR="/media/$USER/Transcend_AA/Puma/puma_cheetah/bcftools_call/SAMN14930875_variants.vcf.gz"
 VCFNAME=${VCFDIR##*/}
 
 # calculate maxDP = meanDP*(4 sqrt(meanDP))
@@ -14,7 +14,7 @@ meanDP=$(echo $outdepth | awk '{print $6}')
 maxDP=$(echo "$meanDP+4*sqrt("$meanDP")" | bc)
 
 # command
-chrom_fl="/home/USER/Documents/Y320/Demo_Large_Predators/Data/ref/cheetah/cheetah_Hic_chrom_name.txt"
+chrom_fl="$HOME/Documents/Y320/Demo_Large_Predators/Data/ref/cheetah/cheetah_Hic_chrom_name.txt"
 token=$(cut -f1 -d ' ' $chrom_fl)
 chrn=$(echo "$token" | sed 's/[^ ]* */--chr &/g')
 VCFOUT="filtered/"${VCFNAME%.vcf.gz*}"_fb_chr_DP_GQ"

@@ -9,7 +9,7 @@ Generation time 5 years and mutation rate of 0.5e-8 per bp per generation
 
 library(psmcr)
 
-input <- readRDS("/home/USER/Documents/Y320/Demo_Large_Predators/psmcr/Results/Cheetah/C18022_output_fb_chr_DP_GQ.vcf.gzdp.rds")
+input <- readRDS("~/Documents/Y320/Demo_Large_Predators/psmcr/Results/Cheetah/C18022_output_fb_chr_DP_GQ.vcf.gzdp.rds")
 
 plot(input, mutation.rate = 0.3e-8)
 

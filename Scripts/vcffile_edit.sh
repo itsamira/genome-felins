@@ -1,6 +1,6 @@
 # 1
 VCFFULL="Data/samples/Lions/Lion_cat_bcf"
-VCFFULL="/media/USER/Transcend_AA/Lion/lion_lion/vcf/bcftools_call/14114_variants"
+VCFFULL="/media/$USER/Transcend_AA/Lion/lion_lion/vcf/bcftools_call/14114_variants"
 # 2
 VCFSUB=$VCFFULL"_bcf_chrom"
 # 3
@@ -17,7 +17,7 @@ vcftools --gzvcf $VCFFULL.vcf.gz $chrn --minQ 30 --remove-indels --recode --reco
 
 
 # loop ##########
-for VCF in /media/USER/Transcend_AA/mbb_workflow/cheetah/variant_calling/bcftools_call/*_variants.vcf.gz; do
+for VCF in /media/$USER/Transcend_AA/mbb_workflow/cheetah/variant_calling/bcftools_call/*_variants.vcf.gz; do
 
 VCFFULL=${VCF%.vcf.gz*}
 VCFSUB=$VCFFULL"_chrom"

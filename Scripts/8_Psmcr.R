@@ -1,7 +1,7 @@
 
 
 
-cat <- "/home/USER/Documents/Y320/Demo_Large_Predators/psmcr/Results/Lion/"
+cat <- "~/Documents/Y320/Demo_Large_Predators/psmcr/Results/Lion/"
 psmcr <- grep("dp.rds", list.files(cat))
 list.files(cat)[psmcr]
 
@@ -96,11 +96,11 @@ require(scales)
 
 ## from Dobrynin
 # geom_vline(xintercept=c(12000, 24000, 131000), color="darkgrey", alpha=0.6)
-psmc.df <- readRDS("/home/USER/Documents/Y320/Demo_Large_Predators/psmcr/Lion_psmc_1.1e-08_v1.rds")
+psmc.df <- readRDS("~/Documents/Y320/Demo_Large_Predators/psmcr/Lion_psmc_1.1e-08_v1.rds")
 psmc.df$mut <- "1.1e-08"
 psmc.df$ref <- as.factor(psmc.df$ref)
 
-#psmc.df.2 <- readRDS("/home/USER/Documents/Y320/Demo_Large_Predators/psmcr/Lion_psmc_4.5e-09_v1.rds")
+#psmc.df.2 <- readRDS("~/Documents/Y320/Demo_Large_Predators/psmcr/Lion_psmc_4.5e-09_v1.rds")
 #psmc.df.2$mut <- "6.6e-09"
 #psmc.df.1 <- rbind(psmc.df, psmc.df.2)
 #psmc.df.2 <- psmc.df.1[which(psmc.df.1$xx > 5e3),]
@@ -119,10 +119,10 @@ div <- c(32157, 36773, 66956)
 div <- c(36773, 66956)
 
 #####################
-psmc.df.2 <- readRDS("/home/USER/Documents/Y320/Demo_Large_Predators/psmcr/Cheetah_psmc_6.6e-09_v1.rds")
+psmc.df.2 <- readRDS("~/Documents/Y320/Demo_Large_Predators/psmcr/Cheetah_psmc_6.6e-09_v1.rds")
 psmc.df.2$mut <- "6.6e-09"
 
-#psmc.df <- readRDS("/home/USER/Documents/Y320/Demo_Large_Predators/psmcr/Cheetah_psmc_9e-09_v1.rds")
+#psmc.df <- readRDS("~/Documents/Y320/Demo_Large_Predators/psmcr/Cheetah_psmc_9e-09_v1.rds")
 #psmc.df$mut <- "9e-09"
 library("scales")
 reverselog_trans <- function(base = exp(1)) {
@@ -148,7 +148,7 @@ psmc.df.2 %<>% mutate(shifts = ifelse(lead(yy) == yy, FALSE, TRUE))
 psmc.df.3 <- psmc.df.2[which(psmc.df.2$shifts == TRUE),]
 psmc.df.3 %<>% group_by(boot,ID,ref,sp,mut) %>% mutate(diff=ifelse(yy==max(yy), 1, yy/max(yy)))
 
-#write.csv(psmc.df.3, "/home/USER/Documents/Y320/Demo_Large_Predators/Figures/Cheetah_Ne.csv")
+#write.csv(psmc.df.3, "~/Documents/Y320/Demo_Large_Predators/Figures/Cheetah_Ne.csv")
 # Plot # Add vlines
 p1 <- ggplot() + geom_vline(xintercept=div, color="darkgrey", alpha=0.6) + 
   annotate("rect", xmin = c(11700, 19*10^3,115*10^3), xmax = c(12900, 26.5*10^3,130*10^3), 
@@ -242,13 +242,13 @@ p1.f <- p1.bis +
 p1.f
 
 
-#ggsave(paste0("/home/USER/Documents/Y320/Demo_Large_Predators/Figures/Cheetah_psmc_mu_bis_v1.png"), dpi=300, width=15, height=20, scale=0.4)
+#ggsave(paste0("~/Documents/Y320/Demo_Large_Predators/Figures/Cheetah_psmc_mu_bis_v1.png"), dpi=300, width=15, height=20, scale=0.4)
 
   
 
-ggsave(paste0("/home/USER/Documents/Y320/Demo_Large_Predators/Figures/Cheetah_psmc_",mu,"_v2.png"), width=12)
+ggsave(paste0("~/Documents/Y320/Demo_Large_Predators/Figures/Cheetah_psmc_",mu,"_v2.png"), width=12)
 
-saveRDS(psmc.df, paste0("/home/USER/Documents/Y320/Demo_Large_Predators/Figures/Lion_psmc_",mu,"_v1.rds"))
+saveRDS(psmc.df, paste0("~/Documents/Y320/Demo_Large_Predators/Figures/Lion_psmc_",mu,"_v1.rds"))
 
 
 psmc.all <- rbind(psmc.Lion, psmc.cheetah)
