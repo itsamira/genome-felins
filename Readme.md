@@ -1,5 +1,6 @@
 This repository provides the workflow & analyses scripts used to produce results presented in 
-Comparative genomics of captive vs. wild cheetahs and Asiatic lions: New Genomic resources and inference of homozygosity, 
+- Chapter VI of [my Phd thesis, 2021](https://theses.hal.science/tel-03615694/)
+- Comparative genomics of captive vs. wild cheetahs and Asiatic lions: New Genomic resources and inference of homozygosity, 
 *Conservation Genetics Resources*, [2026, under review].
 
 ## Repository structure
