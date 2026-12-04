@@ -1,7 +1,5 @@
 # Genetic diversity and demographic history of large felids
 
-> **Workflow & analyses scripts** — companion to Comparative genomics of captive vs. wild cheetahs and Asiatic lions: New Genomic resources and inference of homozygosity, *Conservation Genetics Resources*, [2026].
-
 This documention describes the bioinformatics workflow used to generate the results reported in the publication above. It is maintained for project collaborators and covers each numbered step of the analysis pipeline from raw sequencing reads to population-genetic inference.
 
 **Contact:** [Amira Azizan] <[USER@hotmail.com]>, [Emmanuel Paradis] <[emmanuel.paradis@ird.fr]>
